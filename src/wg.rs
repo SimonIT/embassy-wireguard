@@ -157,7 +157,6 @@ pub async fn consume(
                 }
             }?;
             loop {
-                let mut send_buf = [0u8; MAX_PACKET];
                 match tun.decapsulate(None, &[], &mut send_buf) {
                     TunnResult::WriteToNetwork(packet) => {
                         if let Err(e) = socket.send_to(packet, current_endpoint.get()).await {
